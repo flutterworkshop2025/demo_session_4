@@ -1,4 +1,4 @@
-import 'package:demo_session_4/app_colors.dart';
+import 'package:demo_session_4/core/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomInputForm extends StatelessWidget {

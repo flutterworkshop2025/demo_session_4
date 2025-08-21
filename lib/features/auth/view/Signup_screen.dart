@@ -1,4 +1,6 @@
-import 'package:demo_session_4/widgets/CustomINputForm.dart';
+import 'package:demo_session_4/core/app_colors.dart';
+import 'package:demo_session_4/home_page.dart';
+import 'package:demo_session_4/features/auth/view/widgets/CustomINputForm.dart';
 import 'package:flutter/material.dart';
 
 class SignupScreen extends StatelessWidget {
@@ -9,6 +11,8 @@ class SignupScreen extends StatelessWidget {
   final emailController = TextEditingController();
 
   final passwordController = TextEditingController();
+
+  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +31,7 @@ class SignupScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 25),
                 Form(
+                  key: _formKey,
                   child: Column(
                     children: [
                       CustomInputForm(
@@ -49,15 +54,39 @@ class SignupScreen extends StatelessWidget {
                         icon: Icons.lock,
                         controller: passwordController,
                         isPassword: true,
-                        validator: (value){
-                          if(value == null || value.isEmpty){
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
                             return "this field can't be empty";
                           }
-                          if(value.length < 6){
-                            return "Must be >8";
+                          if (value.length < 6) {
+                            return "Must be >6";
                           }
                           return null;
                         },
+                      ),
+                      SizedBox(height: 20),
+                      GestureDetector(
+                        onTap: () {
+                          if (_formKey.currentState!.validate()) {
+                            print(nameController.text);
+                            Navigator.pushNamed(
+                              context, '/'
+                            );
+                          }
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: AppColors.mainColor,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: Text(
+                              "Sign up",
+                              style: TextStyle(color: Colors.white),
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ),

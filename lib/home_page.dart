@@ -1,5 +1,5 @@
-import 'app_colors.dart';
-import 'package:demo_session_4/widgets/custom_app_bar.dart';
+import 'core/app_colors.dart';
+import 'package:demo_session_4/core/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
@@ -7,6 +7,8 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //final args = ModalRoute.of(context)!.settings.arguments as Map;
+
     return Scaffold(
       backgroundColor: Colors.white,
       drawer: Drawer(
@@ -33,7 +35,7 @@ class HomePage extends StatelessWidget {
                       children: [
                         CircleAvatar(radius: 30),
                         Text(
-                          "Jeff Zeft",
+                         "Jeff Zeft",
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),

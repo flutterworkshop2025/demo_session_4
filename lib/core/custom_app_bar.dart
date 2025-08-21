@@ -59,7 +59,9 @@ class CustomAppBar extends StatelessWidget {
       title: Text("Chats"),
       actions: [
         IconButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context);
+          },
           icon: Icon(Icons.camera_alt_rounded),
           style: IconButton.styleFrom(backgroundColor: Color(0x30333333)),
         ),
